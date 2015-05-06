@@ -28,6 +28,6 @@ Follow this if you have an already working ownCloud server.
 
 1. Start your existing ownCloud Docker container however you normally do on `a.lan` (ensuring that it is serving owncloud via http to port 80)  
 1. Use a browser to log into your ownCloud server as a user with admin permissions.
-1. Once logged in on the main page of ownCloud, your URL should end with `/index.php/apps/files`. Change the end of the URL so that instead it looks like this: `/index.php/settings/admin?trustDomain=b.domain.com` and hit enter. You'll get a dialog box asking if you'd like to confirm adding this domain, click OK.
+1. Once logged in on the main page of ownCloud, your URL should end with `/index.php/apps/files`. Change the end of the URL so that instead it looks like this: `/index.php/settings/admin?trustDomain=b.domain.com` and hit enter. You'll get a dialog box asking if you'd like to confirm adding this domain, click Yes.
 
 Now your reverse proxy is setup and you can access ownCloud by visiting `http://b.mydomain.com/owncloud`
