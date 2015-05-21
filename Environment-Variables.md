@@ -11,3 +11,6 @@ Whenever the container is started when this is set to `true`, a new self-signed 
 
 __SUBJECT__=`/C=US/ST=CA/L=CITY/O=ORGANIZATION/OU=UNIT/CN=localhost`
 These are the details used whenever the SSL certificate is re-generated. `CN=localhost` is especially important to change if you wish to use https to access your server using any hostname or IP other than `localhost`.
+
+__TARGET_SUBDIR__=`owncloud`
+Set URL path where to access ownCloud. Default makes it available at _http://localhost/owncloud_. Set to a single slash if you want to access owncloud at the root level aka _http://localhost/_.
