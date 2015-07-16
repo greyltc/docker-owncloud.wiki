@@ -19,7 +19,7 @@ docker run --name=postgres -e POSTGRES_PASSWORD=supersecretpassword \
 Then run owncloud linked to postgres container:  
 
 ~~~bash
-docker run --name oc -p 80:80 -p 443:443 --link postgres:postgres \
+docker run --name oc -p 80:80 -p 443:443 --link=postgres \
   -d l3iggs/owncloud
 ~~~
 
