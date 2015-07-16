@@ -3,13 +3,24 @@ Before running owncloud container, pull and run [official PostgreSQL image][dock
 
 ~~~bash
 docker pull postgres
-docker run --name=postgres -e POSTGRES_PASSWORD=supersecretpassword -d postgres
+docker run --name=postgres -e POSTGRES_PASSWORD=supersecretpassword \
+  -d postgres
+~~~
+
+You can save PostgreSQL data out of container by running:  
+
+~~~bash
+mkdir /opt/pg_data
+docker run --name=postgres -e POSTGRES_PASSWORD=supersecretpassword \
+  -v /opt/pg_data:/var/lib/postgresql/data \
+  -d postgres
 ~~~
 
 Then run owncloud linked to postgres container:  
 
 ~~~bash
-docker run --name oc -p 80:80 -p 443:443 --link postgres:postgres -d l3iggs/owncloud
+docker run --name oc -p 80:80 -p 443:443 --link postgres:postgres \
+  -d l3iggs/owncloud
 ~~~
 
 Then, on the ownCloud initial setup page, after setting up your admin login and password, instead of clicking the "**Finish Setup**" button, click "**Storage & database**".  
