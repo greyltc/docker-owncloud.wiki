@@ -1,4 +1,4 @@
-Using [PostgreSQL] (or [MariaDB]/[MySQL]) as database for ownCloud have a lot of benefits.
+Using [PostgreSQL]/[MariaDB]/[MySQL] as database for ownCloud have a lot of benefits.
 Before running owncloud container, pull and run [official PostgreSQL image][docker-pg]:  
 
 ~~~bash
