@@ -1,4 +1,7 @@
-Some ownCloud users experience an issue when already switched off '[SSL certificate validation](https://doc.owncloud.org/server/8.1/admin_manual/configuration_user/user_auth_ldap.html#advanced-settings)' in ownCloud Administration GUI doesn't cause changes in database.  
+Some ownCloud users experience an issue when already 
+switched off '[SSL certificate validation]' in ownCloud Administration GUI 
+doesn't cause changes in database.  
+
 It leads to errors in */usr/share/webapps/owncloud/data/owncloud.log*:  
 
 ```json
@@ -51,3 +54,5 @@ psql -c "update oc_appconfig set configvalue=0 where configkey='ldap_tls';" ocdb
 docker exec oc mysql -e "update oc_appconfig set configvalue=0 where configkey='ldap_tls';" ocdb # OR
 docker exec oc psql -c "update oc_appconfig set configvalue=0 where configkey='ldap_tls';" ocdb postgres
 ```
+
+[SSL certificate validation]: https://doc.owncloud.org/server/8.1/admin_manual/configuration_user/user_auth_ldap.html#advanced-settings "SSL certificate validation"
