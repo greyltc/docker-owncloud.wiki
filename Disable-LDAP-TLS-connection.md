@@ -20,30 +20,34 @@ It leads to errors in */usr/share/webapps/owncloud/data/owncloud.log*:
 }
 ```
 
-You can verify actual configuration stored in database with command:  
+Assuming your DB name is **ocdb**, you can verify actual configuration stored in database with command:  
 
 (inside container):  
 
 ```bash
-mysql -e "select * from oc_appconfig where configkey='ldap_tls';" ocdb;
+mysql -e "select * from oc_appconfig where configkey='ldap_tls';" ocdb # OR
+psql -c "select * from oc_appconfig where configkey='ldap_tls';" ocdb postgres
 ```
 
-(outside container, *oc* - container name):
+(outside container, assuming **oc** is your container name):
 
 ```bash
-docker exec oc mysql -e "select * from oc_appconfig where configkey='ldap_tls';" ocdb;
+docker exec oc mysql -e "select * from oc_appconfig where configkey='ldap_tls';" ocdb # OR
+docker exec oc psql -c "select * from oc_appconfig where configkey='ldap_tls';" ocdb postgres
 ```
 
-To **fix** this issue and complitely turn off SSL certificate verification, run:  
+To _**fix**_ this issue and completely turn off SSL certificate verification, run:  
 
 (inside container):  
 
 ```bash
-mysql -e "update oc_appconfig set configvalue=0 where configkey='ldap_tls';" ocdb;
+mysql -e "update oc_appconfig set configvalue=0 where configkey='ldap_tls';" ocdb # OR
+psql -c "update oc_appconfig set configvalue=0 where configkey='ldap_tls';" ocdb postgres
 ```
 
-(outside container, *oc* - container name):
+(outside container, assuming **oc** is your container name):
 
 ```bash
-docker exec oc mysql -e "update oc_appconfig set configvalue=0 where configkey='ldap_tls';" ocdb;
+docker exec oc mysql -e "update oc_appconfig set configvalue=0 where configkey='ldap_tls';" ocdb # OR
+docker exec oc psql -c "update oc_appconfig set configvalue=0 where configkey='ldap_tls';" ocdb postgres
 ```
