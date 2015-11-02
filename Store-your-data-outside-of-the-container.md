@@ -4,7 +4,7 @@ It's likely desirable for ownCloud's data storage to be placed in a persistent s
 
 UID 33 or GID 33 (the http user in the container image) must have r/w permissions for `~/ocfiles` on the host system. Generally, it's enough to do:
 
-    chmod -R 770  ~/ocfiles; sudo chgrp -R 33  ~/ocfiles`
+    chmod -R 770  ~/ocfiles; sudo chgrp -R 33  ~/ocfiles
 
 [Read this if you run into permissions issues in the container.](http://stackoverflow.com/questions/24288616/permission-denied-on-accessing-host-directory-in-docker)
 
