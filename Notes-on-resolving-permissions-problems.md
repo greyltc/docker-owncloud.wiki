@@ -5,7 +5,7 @@ If you're getting permissions related errors when mounting volumes into the cont
 1. Run my permissions fixer script:  
   After you've started the container (however you start it) issue  
   ```
-docker exec -it oc sh -c 'set-oc-run-perms'
+docker exec -it oc sh -c 'set-oc-perms runtime'
 ```
 1. Fix SELinux labeling issues:  
   Append `:Z` to your volume mounts from the command line. So if your volume mount previously looked like this: `-v ~/sslCert:/root/sslKeys`, then it becomes this: `-v ~/sslCert:/root/sslKeys:Z`
