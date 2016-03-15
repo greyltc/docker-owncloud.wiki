@@ -1,3 +1,4 @@
+__NOTE__: if you run into permissions issues while following any of the instructions here, then read [this](https://github.com/l3iggs/docker-owncloud/wiki/Notes-on-resolving-permissions-problems)
 ## Storing your data folder outside of the container
 It's likely desirable for ownCloud's data storage to be placed in a persistent storage location outside the docker container, on the host's file system for example. Let's imagine you wish to store your docker files in a folder somewhere on your host system instead of the default, which is to store these files inside the docker container.
 
