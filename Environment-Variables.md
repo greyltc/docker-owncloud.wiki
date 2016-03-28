@@ -14,3 +14,6 @@ These are the details used whenever the SSL certificate is re-generated. `CN=loc
 
 __TARGET_SUBDIR__=`owncloud`  
 Set URL path where to access ownCloud. Default makes it available at _http://localhost/owncloud_. Set to a single slash if you want to access owncloud at the root level aka _http://localhost/_.
+
+__ALLOW_INSECURE__=`false`  
+When this is `false`, attempting to visit your owncloud server page without https will give a 503 error: "Please use https."
